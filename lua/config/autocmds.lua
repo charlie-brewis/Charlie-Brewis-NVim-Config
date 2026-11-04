@@ -1,0 +1,1 @@
+-- Autocommands and editor events go in here
