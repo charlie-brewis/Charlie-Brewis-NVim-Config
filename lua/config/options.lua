@@ -76,3 +76,9 @@ vim.opt.wildmode = "longest:full,full"
 vim.opt.backspace = { "indent", "eol", "start" }
 vim.opt.virtualedit = "block"  -- Allows cursor to move past eol in visual block mode
 vim.opt.confirm = true  -- Enables confirmation for some commands
+
+-- Spelling
+-- Default spelling to False, autocommand overwrites to true for some file types
+-- todo: spelling for just comments
+vim.opt.spell = false
+vim.opt.spelllang = { "en_us" }  -- use US spelling because I'm a responsible programmer

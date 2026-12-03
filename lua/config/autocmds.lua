@@ -23,3 +23,14 @@ vim.api.nvim_create_autocmd("BufReadPost", {
         end
     end
 })
+
+-- Enable spelling for some filetypes
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("EnableSpellCheck", {
+        clear = true
+    }),
+    pattern = { "markdown", "text", "json", "yaml" },
+    callback = function()
+        vim.opt_local.spell = true
+    end,
+})
