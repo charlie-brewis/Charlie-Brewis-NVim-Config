@@ -37,13 +37,14 @@ return {
                         return
                     end
 
-                    local ok, err = pcall(vim.treesitter.start, args.buf, lang)
-                    if not ok then
-                        vim.notify(
-                            "Tree-sitter failed for " .. filetype .. ": " .. err,
-                            vim.log.levels.WARN
-                        )
+                    -- Check parser can actually be loaded by NVim (e.g, no netrw)
+                    local ok, parser = pcall(vim.treesitter.get_parser, args.buff, lang)
+                    if not ok or not parser then
+                        return
                     end
+
+                    -- Run the treesitter highlighting
+                    vim.treesitter.start(args.buf, lang)
                 end,
             })
         end,
