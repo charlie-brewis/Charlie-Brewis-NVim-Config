@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-REPO="git@github.com:charlie-brewis/Charlie-Brewis-NVim-Config.git"
+REPO="https://github.com/charlie-brewis/Charlie-Brewis-NVim-Config.git"
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
 
 TREESITTER_VERSION="0.27.2"
@@ -20,7 +20,7 @@ MISSING=()
 check_dependencies() {
     echo "Checking dependencies..."
 
-    for dependency in git curl unzip; do
+    for dependency in git curl unzip nvim; do
         if ! command -v "$dependency" >/dev/null 2>&1; then
             MISSING+=("$dependency")
             echo "  Missing: $dependency"
@@ -49,7 +49,7 @@ install_dependencies() {
             sudo apt-get install -y "${MISSING[@]/tree-sitter/}"
             ;;
         Darwin)
-            brew install git curl unzip
+            brew install git curl unzip neovim
             ;;
         *)
             echo "Unsupported operating system."

@@ -6,9 +6,10 @@ Follows standard Neovim configuration conventions so should mostly work out of t
 
 ## Installation
 
-Run the installation script:
+Download and run the installation script:
 
 ```bash
+chmod +x ./install.sh
 ./install.sh
 ```
 
