@@ -126,6 +126,18 @@ else
 fi
 
 # --------------------------------------------------
+# Persist PATH for future terminal sessions
+# --------------------------------------------------
+
+path_line='export PATH="$HOME/.local/bin:$PATH"'
+for rc_file in "$HOME/.zshrc" "$HOME/.bashrc"; do
+    if ! grep -Fqx -- "$path_line" "$rc_file" 2>/dev/null; then
+        printf '\n# User-installed command-line tools\n%s\n' "$path_line" >> "$rc_file"
+        echo "Updated PATH in $rc_file"
+    fi
+done
+
+# --------------------------------------------------
 # Check existing configuration
 # --------------------------------------------------
 
