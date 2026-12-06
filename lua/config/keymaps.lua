@@ -64,6 +64,9 @@ vim.keymap.set("n", "J", "mzJ`z", {
     desc = "Join lines and keep cursor position"
 })
 
+-- Toggle line wrapping
+vim.keymap.set("n", "<C-w>", "<cmd>:set wrap!<CR>")
+
 -- Searching
 vim.keymap.set("n", "n", "nzzzv", {
     desc = "Next search result (centered)"
