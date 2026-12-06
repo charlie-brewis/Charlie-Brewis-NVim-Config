@@ -80,5 +80,8 @@ vim.opt.confirm = true  -- Enables confirmation for some commands
 -- Spelling
 -- Default spelling to False, autocommand overwrites to true for some file types
 -- todo: spelling for just comments
+-- `]s` and `[s` to traverse between spellchecked words
+-- `zg` adds word to dictionary
+-- `z=` to see suggested alternatives
 vim.opt.spell = false
 vim.opt.spelllang = { "en_us" }  -- use US spelling because I'm a responsible programmer
